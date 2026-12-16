@@ -19,38 +19,67 @@ h2{color:#a3ff35}
 .card{background:#202820;border:1px solid #354335;border-radius:14px;padding:17px;margin:14px 0}
 input,textarea,select{width:100%;padding:13px;margin:9px 0;background:#111811;border:1px solid #526052;border-radius:9px;color:white;font:inherit}
 textarea{min-height:150px}
-button.action{background:#a3ff35;color:#101510;border:0;border-radius:9px;padding:13px 18px;font-weight:bold}
+button.action{background:#a3ff35;color:#101510;border:0;border-radius:9px;padding:13px 18px;font-weight:bold;cursor:pointer}
 button:active{opacity:.7}
 .page{display:none}
 .page.active{display:block}
 footer{text-align:center;color:#849084;padding:25px;font-size:12px}
+#app{display:none}
+.notice{line-height:2;color:#d6e5d0}
 </style>
 </head>
 <body>
+
 <header>
 <div class="logo">🎤 TROLL RAP</div>
 <small>شبکه رپرهای زیرزمینی</small>
 </header>
+
+<main>
+
+<section id="auth">
+<h2>ورود به ترول رپ</h2>
+<div class="card">
+<p class="notice">برای ورود یا ساخت حساب کاربری اطلاعاتت رو وارد کن.</p>
+
+<label>نام کاربری فارسی (فقط هنگام ثبت‌نام)</label>
+<input id="username" placeholder="مثلاً رپر مستقل">
+
+<label>ایمیل</label>
+<input id="email" type="email" placeholder="example@email.com">
+
+<label>رمز عبور</label>
+<input id="password" type="password" placeholder="حداقل ۸ کاراکتر">
+
+<button class="action" onclick="register()">ثبت‌نام</button>
+<button class="action" onclick="login()">ورود</button>
+<p id="authMessage" class="notice"></p>
+</div>
+</section>
+
+<div id="app">
+
 <nav>
 <button onclick="showPage('home')">خانه</button>
 <button onclick="showPage('send')">ارسال ترک</button>
 <button onclick="showPage('rank')">رتبه‌بندی</button>
 <button onclick="showPage('profile')">پروفایل</button>
 </nav>
-<main>
+
 <section id="home" class="page active">
 <h2>فید رپرها</h2>
 <div class="card">
-<strong>فدایی</strong><small> · اثر نمونه</small>
+<strong>اثر نمونه</strong>
 <p>اینجا جای صداهای خاموش نیست...</p>
 <button class="action" onclick="like(this)">♥ پسندیدن 12</button>
 </div>
 <div class="card">
-<strong>هیچکس</strong><small> · اثر نمونه</small>
+<strong>اثر نمونه دوم</strong>
 <p>هر کوچه قصه‌ای داره که کسی نشنیده...</p>
 <button class="action" onclick="like(this)">♥ پسندیدن 8</button>
 </div>
 </section>
+
 <section id="send" class="page">
 <h2>ارسال اثر جدید</h2>
 <div class="card">
@@ -58,8 +87,10 @@ footer{text-align:center;color:#849084;padding:25px;font-size:12px}
 <input id="artist" placeholder="نام رپری خودت">
 <label>دسته‌بندی</label>
 <select id="category">
-<option>دیس</option><option>اجتماعی</option>
-<option>فلسفی</option><option>عاشقانه</option>
+<option>دیس</option>
+<option>اجتماعی</option>
+<option>فلسفی</option>
+<option>عاشقانه</option>
 <option>فری‌استایل</option>
 </select>
 <label>متن آهنگ</label>
@@ -68,39 +99,179 @@ footer{text-align:center;color:#849084;padding:25px;font-size:12px}
 <p id="message"></p>
 </div>
 </section>
+
 <section id="rank" class="page">
 <h2>جدول رده‌بندی</h2>
-<div class="card">🥇 فدایی — 980 امتیاز</div>
-<div class="card">🥈 هیچکس — 920 امتیاز</div>
-<div class="card">🥉 پیشرو — 880 امتیاز</div>
-<div class="card">۴. یاس — 840 امتیاز</div>
+<div class="card">🥇 رتبه اول — نمونه</div>
+<div class="card">🥈 رتبه دوم — نمونه</div>
+<div class="card">🥉 رتبه سوم — نمونه</div>
 </section>
+
 <section id="profile" class="page">
 <h2>پروفایل من</h2>
 <div class="card">
 <h3 id="profileName">رپر مستقل</h3>
+<p id="profileEmail"></p>
 <p>عضو شبکه ترول رپ</p>
-<p>آثار منتشرشده: ۰</p>
+<button class="action" onclick="logout()">خروج از حساب</button>
 </div>
 </section>
+
+</div>
 </main>
-<footer>TROLL RAP · نسخه نمایشی اولیه</footer>
+
+<footer>TROLL RAP · نسخه آزمایشی</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
-function showPage(id){
-document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-document.getElementById(id).classList.add('active');
+const SUPABASE_URL = "https://leplshoogjhymffgyjse.supabase.co";
+const SUPABASE_KEY = "sb_publishable_9Y8GCMQw7NKTxbJ-X8SkxA_BoMlnJrr";
+
+const client = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+function showMessage(message) {
+  document.getElementById("authMessage").textContent = message;
 }
-function like(btn){
-let n=Number(btn.textContent.match(/\d+/)[0]);
-btn.textContent='♥ پسندیدن '+(n+1);
+
+function normalizeUsername(value) {
+  return value.trim()
+    .replace(/ي/g, "ی")
+    .replace(/ك/g, "ک")
+    .normalize("NFC");
 }
-function submitTrack(){
-let artist=document.getElementById('artist').value.trim();
-let lyrics=document.getElementById('lyrics').value.trim();
-if(!artist||!lyrics){alert('نام هنری و متن آهنگ را وارد کن');return;}
-document.getElementById('profileName').textContent=artist;
-document.getElementById('message').textContent='در نسخه نمایشی ثبت شد؛ انتشار نیازمند تأیید مدیر است.';
+
+function validUsername(value) {
+  return /^[اآبپتثجچحخدذرزژسشصضطظعغفقکگلمنوهی]{2,}$/.test(value);
 }
+
+async function register() {
+  const username = normalizeUsername(
+    document.getElementById("username").value
+  );
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  if (!validUsername(username)) {
+    showMessage("نام کاربری باید حداقل دو حرف فارسی و بدون فاصله یا عدد باشد.");
+    return;
+  }
+
+  if (!email || password.length < 8) {
+    showMessage("ایمیل معتبر و رمز عبور حداقل ۸ کاراکتری وارد کن.");
+    return;
+  }
+
+  showMessage("در حال ساخت حساب...");
+
+  const { data, error } = await client.auth.signUp({
+    email,
+    password,
+    options: {
+      data: { username }
+    }
+  });
+
+  if (error) {
+    showMessage("خطا: " + error.message);
+    return;
+  }
+
+  if (data.session) {
+    showMessage("حساب ساخته شد.");
+    await updateApp(data.session.user);
+  } else {
+    showMessage("ثبت‌نام انجام شد. ایمیلت را باز کن و لینک تأیید را بزن؛ سپس وارد شو.");
+  }
+}
+
+async function login() {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  if (!email || !password) {
+    showMessage("ایمیل و رمز عبور را وارد کن.");
+    return;
+  }
+
+  showMessage("در حال ورود...");
+
+  const { data, error } = await client.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    showMessage("خطا: " + error.message);
+    return;
+  }
+
+  await updateApp(data.user);
+}
+
+async function updateApp(user) {
+  if (!user) return;
+
+  let username = user.user_metadata?.username || "رپر مستقل";
+
+  const { data } = await client
+    .from("profiles")
+    .select("username")
+    .eq("id", user.id)
+    .maybeSingle();
+
+  if (data?.username) username = data.username;
+
+  document.getElementById("auth").style.display = "none";
+  document.getElementById("app").style.display = "block";
+  document.getElementById("profileName").textContent = username;
+  document.getElementById("profileEmail").textContent = user.email || "";
+  document.getElementById("artist").value = username;
+}
+
+async function logout() {
+  await client.auth.signOut();
+  location.reload();
+}
+
+function showPage(id) {
+  document.querySelectorAll(".page").forEach(p => {
+    p.classList.remove("active");
+  });
+  document.getElementById(id).classList.add("active");
+}
+
+function like(btn) {
+  let n = Number(btn.textContent.match(/\d+/)[0]);
+  btn.textContent = "♥ پسندیدن " + (n + 1);
+}
+
+function submitTrack() {
+  const artist = document.getElementById("artist").value.trim();
+  const lyrics = document.getElementById("lyrics").value.trim();
+
+  if (!artist || !lyrics) {
+    alert("نام هنری و متن آهنگ را وارد کن");
+    return;
+  }
+
+  document.getElementById("message").textContent =
+    "این بخش هنوز به سیستم ارسال آثار متصل نشده است.";
+}
+
+client.auth.getSession().then(({data}) => {
+  if (data.session) updateApp(data.session.user);
+});
+
+client.auth.onAuthStateChange((event, session) => {
+  if (event === "SIGNED_IN" && session) {
+    updateApp(session.user);
+  }
+});
 </script>
 </body>
 </html>
+
