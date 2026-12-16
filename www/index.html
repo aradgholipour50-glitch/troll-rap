@@ -4,274 +4,333 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101510">
+<meta name="theme-color" content="#0b0f0b">
 <title>TROLL RAP</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#101510;color:#fff;font-family:Tahoma,Arial,sans-serif}
-header{padding:22px;background:#182118;border-bottom:1px solid #334333}
-.logo{color:#a3ff35;font-size:27px;font-weight:bold}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--g:#a3ff35;--l:#2a362a}
+body{margin:0;background:#0b0f0b;color:#fff;font-family:Tahoma,Arial,sans-serif}
+header{display:none;padding:22px;background:#182118;border-bottom:1px solid #334333}
+body.in-app header{display:block}
+.logo{color:var(--g);font-size:27px;font-weight:bold}
 small{color:#9ba99b}
-nav{display:flex;justify-content:space-around;background:#202820;padding:14px;position:sticky;top:0}
-nav button{background:none;border:0;color:white;font-size:13px}
 main{padding:17px;max-width:650px;margin:auto}
-h2{color:#a3ff35}
+h2{color:var(--g)}
 .card{background:#202820;border:1px solid #354335;border-radius:14px;padding:17px;margin:14px 0}
 input,textarea,select{width:100%;padding:13px;margin:9px 0;background:#111811;border:1px solid #526052;border-radius:9px;color:white;font:inherit}
 textarea{min-height:150px}
-button.action{background:#a3ff35;color:#101510;border:0;border-radius:9px;padding:13px 18px;font-weight:bold;cursor:pointer}
+button.action{background:var(--g);color:#101510;border:0;border-radius:9px;padding:13px 18px;font-weight:bold;cursor:pointer}
 button:active{opacity:.7}
 .page{display:none}
 .page.active{display:block}
 footer{text-align:center;color:#849084;padding:25px;font-size:12px}
-#app{display:none}
 .notice{line-height:2;color:#d6e5d0}
+.scr{display:none}
+#welcome{min-height:100vh;flex-direction:column;justify-content:center;padding:28px 22px;overflow:hidden;background:radial-gradient(ellipse at 50% -5%,rgba(163,255,53,.17),transparent 62%),#0b0f0b}
+.bars{display:flex;gap:4px;align-items:flex-end;height:34px;justify-content:center;margin-bottom:16px;direction:ltr}
+.bars i{width:5px;height:20%;background:var(--g);border-radius:2px;opacity:.85;animation:eq 1.2s ease-in-out infinite}
+.bars i:nth-child(2n){animation-delay:.18s}.bars i:nth-child(3n){animation-delay:.36s}
+@keyframes eq{0%,100%{height:20%}50%{height:100%}}
+.brand{margin:0;text-align:center;direction:ltr;font:900 clamp(44px,15vw,70px)/1 Impact,'Arial Black',sans-serif;letter-spacing:2px;color:var(--g);text-shadow:0 0 20px rgba(163,255,53,.5)}
+.brand span{color:#fff;text-shadow:none}
+.tag{text-align:center;color:#b9c8b4;line-height:2.1;margin:16px auto 26px;max-width:330px;font-size:14px}
+.menu{display:flex;flex-direction:column;gap:12px;width:100%;max-width:420px;margin:0 auto}
+.opt{display:flex;align-items:center;gap:14px;width:100%;padding:14px 15px;border-radius:14px;border:1px solid var(--l);background:#131913;color:#fff;font:inherit;text-align:right;cursor:pointer;transition:transform .15s,box-shadow .2s,border-color .2s}
+.opt:active{transform:scale(.98)}
+.opt:disabled{opacity:.55;cursor:wait}
+.opt b{display:block;font-size:16px}
+.opt small{display:block;margin-top:2px;font-size:12px}
+.ic{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:21px;background:#0e140e;border:1px solid var(--l)}
+.opt.main{background:var(--g);color:#0b0f0b;border-color:var(--g);box-shadow:0 0 24px rgba(163,255,53,.28)}
+.opt.main small{color:#34520f}.opt.main .ic{background:rgba(0,0,0,.12);border-color:transparent}
+.opt.guest{border-style:dashed}
+#welcomeMsg{max-width:420px;margin:14px auto 0}
+@media(prefers-reduced-motion:reduce){.bars i{animation:none;height:60%}.opt{transition:none}}
+.back{background:none;border:0;color:var(--g);font:inherit;padding:8px 0;cursor:pointer}
+#auth label,#adminLogin label{display:block;font-size:13px;color:#b9c8b4;margin-top:6px}
+#auth input:focus,#adminLogin input:focus{outline:none;border-color:var(--g);box-shadow:0 0 0 2px rgba(163,255,53,.2)}
+#auth input.ltr,#adminLogin input.ltr{direction:ltr;text-align:left}
+.hint{font-size:12px;color:#7f8f7b;margin:0 0 4px;line-height:1.8}
+.pw{position:relative}.pw input{padding-left:70px}
+.pw button{position:absolute;left:8px;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--g);font:inherit;font-size:12px;padding:8px;cursor:pointer}
+#submitBtn{width:100%;margin-top:10px;padding:14px}
+#submitBtn:disabled{opacity:.55;cursor:wait}
+.msg{min-height:26px;margin:12px 0 0;font-size:14px;line-height:1.9}
+.err{color:#ff7b7b}.ok{color:var(--g)}.info{color:#d6e5d0}
+.switch{background:none;border:0;color:var(--g);font:inherit;font-size:13px;margin-top:10px;cursor:pointer;padding:6px 0}
+#guestBar{display:none;background:#26310f;color:var(--g);text-align:center;font-size:13px;padding:9px;border-bottom:1px solid #43591a}
+#app.guest-mode nav button[data-page="send"]{display:none}
 </style>
 </head>
 <body>
+<header><div class="logo">🎤 TROLL RAP</div><small>شبکه رپرهای زیرزمینی</small></header>
+<div id="boot" class="scr" style="text-align:center;padding:90px 0;color:#9ba99b">در حال بارگذاری...</div>
 
-<header>
-<div class="logo">🎤 TROLL RAP</div>
-<small>شبکه رپرهای زیرزمینی</small>
-</header>
-
-<main>
-
-<section id="auth">
-<h2>ورود به ترول رپ</h2>
-<div class="card">
-<p class="notice">برای ورود یا ساخت حساب کاربری اطلاعاتت رو وارد کن.</p>
-
-<label>نام کاربری فارسی (فقط هنگام ثبت‌نام)</label>
-<input id="username" placeholder="مثلاً رپر مستقل">
-
-<label>ایمیل</label>
-<input id="email" type="email" placeholder="example@email.com">
-
-<label>رمز عبور</label>
-<input id="password" type="password" placeholder="حداقل ۸ کاراکتر">
-
-<button class="action" onclick="register()">ثبت‌نام</button>
-<button class="action" onclick="login()">ورود</button>
-<p id="authMessage" class="notice"></p>
+<section id="welcome" class="scr">
+<div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<h1 class="brand">TROLL <span>RAP</span></h1>
+<p class="tag">به دنیای ترول رپ خوش آمدی؛ جایی که هر صدا می‌تواند شروع یک ماجرا باشد.</p>
+<div class="menu">
+<button class="opt main" onclick="openAuth('register')"><span class="ic">✍️</span><span><b>ثبت‌نام</b><small>ساخت حساب تازه</small></span></button>
+<button class="opt" onclick="openAuth('login')"><span class="ic">🎧</span><span><b>ورود</b><small>ادامه با حساب خودتان</small></span></button>
+<button class="opt" onclick="openAdminLogin()"><span class="ic">🔒</span><span><b>مدیریت</b><small>ورود مدیر با رمز عبور</small></span></button>
+<button class="opt guest" onclick="startGuest()"><span class="ic">🎤</span><span><b>ورود آزمایشی</b><small>بررسی برنامه بدون ساخت حساب</small></span></button>
 </div>
+<p id="welcomeMsg" class="msg info" role="alert"></p>
 </section>
 
-<div id="app">
-
-<nav>
-<button onclick="showPage('home')">خانه</button>
-<button onclick="showPage('send')">ارسال ترک</button>
-<button onclick="showPage('rank')">رتبه‌بندی</button>
-<button onclick="showPage('profile')">پروفایل</button>
-</nav>
-
-<section id="home" class="page active">
-<h2>فید رپرها</h2>
+<main id="auth" class="scr">
+<button class="back" onclick="show('welcome')">› بازگشت</button>
+<h2 id="authTitle">ورود</h2>
 <div class="card">
-<strong>اثر نمونه</strong>
-<p>اینجا جای صداهای خاموش نیست...</p>
-<button class="action" onclick="like(this)">♥ پسندیدن 12</button>
+<form id="authForm" onsubmit="submitAuth(event)" novalidate>
+<div id="usernameBox" style="display:none">
+<label for="username">نام رپر</label>
+<input id="username" autocomplete="username" placeholder="مثلاً رپر مستقل">
+<p class="hint">حداقل دو حرف فارسی.</p>
 </div>
-<div class="card">
-<strong>اثر نمونه دوم</strong>
-<p>هر کوچه قصه‌ای داره که کسی نشنیده...</p>
-<button class="action" onclick="like(this)">♥ پسندیدن 8</button>
-</div>
-</section>
-
-<section id="send" class="page">
-<h2>ارسال اثر جدید</h2>
-<div class="card">
-<label>نام هنری</label>
-<input id="artist" placeholder="نام رپری خودت">
-<label>دسته‌بندی</label>
-<select id="category">
-<option>دیس</option>
-<option>اجتماعی</option>
-<option>فلسفی</option>
-<option>عاشقانه</option>
-<option>فری‌استایل</option>
-</select>
-<label>متن آهنگ</label>
-<textarea id="lyrics" placeholder="متن رپت را بنویس..."></textarea>
-<button class="action" onclick="submitTrack()">ارسال برای بررسی مدیر</button>
-<p id="message"></p>
-</div>
-</section>
-
-<section id="rank" class="page">
-<h2>جدول رده‌بندی</h2>
-<div class="card">🥇 رتبه اول — نمونه</div>
-<div class="card">🥈 رتبه دوم — نمونه</div>
-<div class="card">🥉 رتبه سوم — نمونه</div>
-</section>
-
-<section id="profile" class="page">
-<h2>پروفایل من</h2>
-<div class="card">
-<h3 id="profileName">رپر مستقل</h3>
-<p id="profileEmail"></p>
-<p>عضو شبکه ترول رپ</p>
-<button class="action" onclick="logout()">خروج از حساب</button>
-</div>
-</section>
-
+<label for="email">ایمیل</label>
+<input id="email" class="ltr" type="email" autocomplete="email" placeholder="example@email.com">
+<label for="password">رمز عبور</label>
+<div class="pw"><input id="password" class="ltr" type="password" maxlength="72" placeholder="••••••"><button type="button" id="togglePw" onclick="togglePassword()">نمایش</button></div>
+<p class="hint" id="passwordHint" style="display:none">حداقل ۶ کاراکتر، فقط حروف انگلیسی و عدد.</p>
+<button type="submit" class="action" id="submitBtn">ورود</button>
+</form>
+<p id="authMessage" class="msg info"></p>
+<button type="button" class="switch" id="switchBtn" onclick="toggleMode()"></button>
 </div>
 </main>
 
+<main id="adminLogin" class="scr">
+<button class="back" onclick="show('welcome')">› بازگشت</button>
+<h2>ورود مدیریت</h2>
+<div class="card">
+<label for="adminPassword">رمز عبور مدیریت</label>
+<div class="pw"><input id="adminPassword" class="ltr" type="password" placeholder="رمز مدیریت"><button type="button" onclick="toggleAdminPassword()">نمایش</button></div>
+<button class="action" style="width:100%" onclick="checkAdminPassword()">ورود به مدیریت</button>
+<p id="adminLoginMessage" class="msg err"></p>
+</div>
+</main>
+
+<main id="adminPanel" class="scr">
+<h2>پنل مدیریت</h2>
+<div class="card"><p class="notice">ورود به بخش مدیریت آزمایشی انجام شد.</p><p class="notice">امکانات مدیریتی هنوز به سرور متصل نشده‌اند.</p></div>
+<div class="card"><button class="action" onclick="show('welcome')">بازگشت به صفحه آغازین</button></div>
+</main>
+
+<div id="app" class="scr">
+<div id="guestBar">🎤 حالت آزمایشی · فقط مشاهده؛ هیچ اطلاعاتی ذخیره نمی‌شود</div>
+<main>
+<nav>
+<button data-page="home" onclick="showPage('home')">خانه</button>
+<button data-page="send" onclick="showPage('send')">ارسال ترک</button>
+<button data-page="rank" onclick="showPage('rank')">رتبه‌بندی</button>
+<button data-page="profile" onclick="showPage('profile')">پروفایل</button>
+</nav>
+<section id="home" class="page active">
+<h2>فید رپرها</h2>
+<div class="card"><strong>اثر نمونه</strong><p>اینجا جای صداهای خاموش نیست...</p><button class="action" onclick="like(this)">♥ پسندیدن 12</button></div>
+<div class="card"><strong>اثر نمونه دوم</strong><p>هر کوچه قصه‌ای داره که کسی نشنیده...</p><button class="action" onclick="like(this)">♥ پسندیدن 8</button></div>
+</section>
+<section id="send" class="page">
+<h2>ارسال اثر جدید</h2><div class="card">
+<label>نام هنری</label><input id="artist" placeholder="نام رپری خودت">
+<label>دسته‌بندی</label><select id="category"><option>دیس</option><option>اجتماعی</option><option>فلسفی</option><option>عاشقانه</option><option>فری‌استایل</option></select>
+<label>متن آهنگ</label><textarea id="lyrics" placeholder="متن رپت را بنویس..."></textarea>
+<button class="action" onclick="submitTrack()">ارسال برای بررسی مدیر</button><p id="message"></p>
+</div>
+</section>
+<section id="rank" class="page"><h2>جدول رده‌بندی</h2><div class="card">🥇 رتبه اول — نمونه</div><div class="card">🥈 رتبه دوم — نمونه</div><div class="card">🥉 رتبه سوم — نمونه</div></section>
+<section id="profile" class="page"><h2>پروفایل من</h2><div class="card">
+<h3 id="profileName">رپر مستقل</h3><p id="profileEmail"></p><p id="profileNote">عضو شبکه ترول رپ</p>
+<button class="action" id="logoutBtn" onclick="logout()">خروج از حساب</button>
+</div></section>
+</main>
+</div>
 <footer>TROLL RAP · نسخه آزمایشی</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <script>
 const SUPABASE_URL = "https://leplshoogjhymffgyjse.supabase.co";
 const SUPABASE_KEY = "sb_publishable_9Y8GCMQw7NKTxbJ-X8SkxA_BoMlnJrr";
+const ADMIN_PASSWORD = "Aradgh1387";
 
-const client = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-
-function showMessage(message) {
-  document.getElementById("authMessage").textContent = message;
-}
-
-function normalizeUsername(value) {
-  return value.trim()
-    .replace(/ي/g, "ی")
-    .replace(/ك/g, "ک")
-    .normalize("NFC");
-}
-
-function validUsername(value) {
-  return /^[اآبپتثجچحخدذرزژسشصضطظعغفقکگلمنوهی]{2,}$/.test(value);
-}
-
-async function register() {
-  const username = normalizeUsername(
-    document.getElementById("username").value
-  );
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-
-  if (!validUsername(username)) {
-    showMessage("نام کاربری باید حداقل دو حرف فارسی و بدون فاصله یا عدد باشد.");
-    return;
-  }
-
-  if (!email || password.length < 8) {
-    showMessage("ایمیل معتبر و رمز عبور حداقل ۸ کاراکتری وارد کن.");
-    return;
-  }
-
-  showMessage("در حال ساخت حساب...");
-
-  const { data, error } = await client.auth.signUp({
-    email,
-    password,
-    options: {
-      data: { username }
-    }
-  });
-
-  if (error) {
-    showMessage("خطا: " + error.message);
-    return;
-  }
-
-  if (data.session) {
-    showMessage("حساب ساخته شد.");
-    await updateApp(data.session.user);
-  } else {
-    showMessage("ثبت‌نام انجام شد. ایمیلت را باز کن و لینک تأیید را بزن؛ سپس وارد شو.");
-  }
-}
-
-async function login() {
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-
-  if (!email || !password) {
-    showMessage("ایمیل و رمز عبور را وارد کن.");
-    return;
-  }
-
-  showMessage("در حال ورود...");
-
-  const { data, error } = await client.auth.signInWithPassword({
-    email,
-    password
-  });
-
-  if (error) {
-    showMessage("خطا: " + error.message);
-    return;
-  }
-
-  await updateApp(data.user);
-}
-
-async function updateApp(user) {
-  if (!user) return;
-
-  let username = user.user_metadata?.username || "رپر مستقل";
-
-  const { data } = await client
-    .from("profiles")
-    .select("username")
-    .eq("id", user.id)
-    .maybeSingle();
-
-  if (data?.username) username = data.username;
-
-  document.getElementById("auth").style.display = "none";
-  document.getElementById("app").style.display = "block";
-  document.getElementById("profileName").textContent = username;
-  document.getElementById("profileEmail").textContent = user.email || "";
-  document.getElementById("artist").value = username;
-}
-
-async function logout() {
-  await client.auth.signOut();
-  location.reload();
-}
-
-function showPage(id) {
-  document.querySelectorAll(".page").forEach(p => {
-    p.classList.remove("active");
-  });
-  document.getElementById(id).classList.add("active");
-}
-
-function like(btn) {
-  let n = Number(btn.textContent.match(/\d+/)[0]);
-  btn.textContent = "♥ پسندیدن " + (n + 1);
-}
-
-function submitTrack() {
-  const artist = document.getElementById("artist").value.trim();
-  const lyrics = document.getElementById("lyrics").value.trim();
-
-  if (!artist || !lyrics) {
-    alert("نام هنری و متن آهنگ را وارد کن");
-    return;
-  }
-
-  document.getElementById("message").textContent =
-    "این بخش هنوز به سیستم ارسال آثار متصل نشده است.";
-}
-
-client.auth.getSession().then(({data}) => {
-  if (data.session) updateApp(data.session.user);
+let client = null;
+try {
+if(window.supabase) client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{
+auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,storage:window.localStorage}
 });
+}catch(e){client=null;}
 
-client.auth.onAuthStateChange((event, session) => {
-  if (event === "SIGNED_IN" && session) {
-    updateApp(session.user);
-  }
+const $=id=>document.getElementById(id);
+const NO_NET="اتصال به سرور برقرار نشد. اینترنت خود را بررسی کنید.";
+let mode="login",busy=false,activeUserId=null,localGuest=false;
+
+function show(name){
+["boot","welcome","auth","adminLogin","adminPanel","app"].forEach(id=>{
+$(id).style.display=id===name?(id==="welcome"?"flex":"block"):"none";
 });
+document.body.classList.toggle("in-app",name==="app");
+window.scrollTo(0,0);
+}
+function msg(id,text,type){
+const el=$(id);el.textContent=text||"";el.className="msg "+(type||"info");
+}
+const authMsg=(t,c)=>msg("authMessage",t,c);
+function submitLabel(){return mode==="register"?"ثبت‌نام":"ورود";}
+function setBusy(state){
+busy=state;
+document.querySelectorAll("#welcome .opt").forEach(b=>b.disabled=state);
+$("submitBtn").disabled=state;
+$("submitBtn").textContent=state?"لطفاً صبر کنید...":submitLabel();
+}
+function openAuth(next){
+if(busy)return;
+mode=next;const reg=next==="register";
+$("authTitle").textContent=reg?"ثبت‌نام":"ورود";
+$("usernameBox").style.display=reg?"block":"none";
+$("passwordHint").style.display=reg?"block":"none";
+$("password").autocomplete=reg?"new-password":"current-password";
+$("submitBtn").textContent=submitLabel();
+$("switchBtn").style.display="inline-block";
+$("switchBtn").textContent=reg?"حساب دارید؟ وارد شوید":"حساب ندارید؟ ثبت‌نام کنید";
+authMsg("");show("auth");
+}
+function toggleMode(){openAuth(mode==="register"?"login":"register");}
+function togglePassword(){
+const input=$("password"),reveal=input.type==="password";
+input.type=reveal?"text":"password";
+$("togglePw").textContent=reveal?"پنهان":"نمایش";
+}
+function resetForm(){
+$("password").value="";$("password").type="password";$("togglePw").textContent="نمایش";
+}
+const normalizeUsername=v=>v.trim().replace(/ي/g,"ی").replace(/ك/g,"ک").normalize("NFC");
+const validUsername=v=>/^[اآبپتثجچحخدذرزژسشصضطظعغفقکگلمنوهی]{2,}$/.test(v);
+const validEmail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+const validPassword=v=>/^[A-Za-z0-9]{6,72}$/.test(v);
+function persianError(error){
+const t=String(error?.message||"").toLowerCase(),c=String(error?.code||"").toLowerCase(),s=error?.status;
+if(!navigator.onLine||t.includes("failed to fetch")||t.includes("network")||t.includes("load failed")||s===0)return NO_NET;
+if(t.includes("invalid login credentials")||c==="invalid_credentials")return "اطلاعات ورود صحیح نیست.";
+if(t.includes("email not confirmed")||c==="email_not_confirmed")return "ایمیل شما هنوز تأیید نشده است.";
+if(t.includes("already registered")||c==="user_already_exists"||c==="email_exists")return "این ایمیل قبلاً ثبت شده است.";
+if(t.includes("database error")||c==="unexpected_failure")return "نام کاربری قبلاً انتخاب شده است یا ساخت پروفایل انجام نشد.";
+if(t.includes("rate limit")||c.includes("rate_limit")||s===429)return "تعداد تلاش‌ها زیاد بود. کمی بعد دوباره امتحان کنید.";
+if(c==="signup_disabled"||t.includes("signups not allowed"))return "ثبت‌نام در حال حاضر فعال نیست.";
+return "خطایی رخ داد. دوباره تلاش کنید.";
+}
+async function register(){
+const username=normalizeUsername($("username").value),email=$("email").value.trim().toLowerCase(),password=$("password").value;
+if(!validUsername(username))return authMsg("نام رپر باید حداقل دو حرف فارسی باشد.","err");
+if(!validEmail(email))return authMsg("ایمیل واردشده معتبر نیست.","err");
+if(!validPassword(password))return authMsg("رمز عبور باید حداقل ۶ کاراکتر و فقط شامل حروف انگلیسی و عدد باشد.","err");
+const {data:taken,error:checkError}=await client.from("profiles").select("id").eq("username",username).limit(1);
+if(!checkError&&taken?.length)return authMsg("نام کاربری قبلاً انتخاب شده است.","err");
+const {data,error}=await client.auth.signUp({email,password,options:{data:{username}}});
+if(error)return authMsg(persianError(error),"err");
+if(data.user&&Array.isArray(data.user.identities)&&data.user.identities.length===0)return authMsg("این ایمیل قبلاً ثبت شده است. وارد حساب خود شوید.","err");
+if(data.session)await updateApp(data.session.user);
+else{openAuth("login");authMsg("ثبت‌نام انجام شد. پس از تأیید ایمیل وارد شوید.","ok");}
+}
+async function login(){
+const email=$("email").value.trim().toLowerCase(),password=$("password").value;
+if(!email||!password)return authMsg("ایمیل و رمز عبور را وارد کنید.","err");
+if(!validEmail(email))return authMsg("ایمیل واردشده معتبر نیست.","err");
+const {data,error}=await client.auth.signInWithPassword({email,password});
+if(error)return authMsg(persianError(error),"err");
+await updateApp(data.user);
+}
+async function submitAuth(event){
+event.preventDefault();if(busy)return;
+if(!client)return authMsg(NO_NET,"err");
+setBusy(true);authMsg("");
+try{if(mode==="register")await register();else await login();}
+catch(e){authMsg(persianError(e),"err");}
+finally{setBusy(false);}
+}
+function openAdminLogin(){
+$("adminPassword").value="";$("adminLoginMessage").textContent="";
+$("adminPassword").type="password";show("adminLogin");
+}
+function toggleAdminPassword(){
+const el=$("adminPassword");el.type=el.type==="password"?"text":"password";
+}
+function checkAdminPassword(){
+if($("adminPassword").value===ADMIN_PASSWORD){
+$("adminLoginMessage").textContent="";
+$("adminPassword").value="";
+show("adminPanel");
+}else{
+$("adminLoginMessage").textContent="رمز عبور اشتباه است.";
+$("adminPassword").value="";
+}
+}
+$("adminPassword").addEventListener("keydown",e=>{
+if(e.key==="Enter")checkAdminPassword();
+});
+function startGuest(){
+if(busy)return;
+localGuest=true;activeUserId=null;
+fillApp({guest:true});show("app");
+}
+function fillApp(o){
+$("guestBar").style.display=o.guest?"block":"none";
+$("app").classList.toggle("guest-mode",!!o.guest);
+$("profileName").textContent=o.guest?"مهمان آزمایشی":o.name;
+$("profileEmail").textContent=o.guest?"بدون حساب کاربری":(o.email||"");
+$("profileNote").textContent=o.guest?"حالت آزمایشی؛ هیچ اطلاعاتی ذخیره نمی‌شود.":"عضو شبکه ترول رپ";
+$("logoutBtn").textContent=o.guest?"خروج از حالت آزمایشی":"خروج از حساب";
+$("artist").value=o.guest?"":o.name;
+resetForm();
+}
+async function updateApp(user){
+if(!user)return;
+if(user.is_anonymous){
+try{await client.auth.signOut();}catch(e){}
+return show("welcome");
+}
+localGuest=false;activeUserId=user.id;
+let name=user.user_metadata?.username||"رپر مستقل";
+try{
+const {data}=await client.from("profiles").select("username").eq("id",user.id).maybeSingle();
+if(data?.username)name=data.username;
+}catch(e){}
+fillApp({name,email:user.email});show("app");
+}
+async function logout(){
+if(!localGuest&&client){try{await client.auth.signOut();}catch(e){}}
+localGuest=false;activeUserId=null;show("welcome");resetForm();
+}
+function showPage(id){
+if(localGuest&&id==="send")return;
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+$(id).classList.add("active");
+}
+function like(btn){
+const match=btn.textContent.match(/\d+/),n=match?Number(match[0]):0;
+btn.textContent="♥ پسندیدن "+(n+1);
+}
+function submitTrack(){
+if(localGuest){$("message").textContent="در حالت آزمایشی امکان ارسال اثر وجود ندارد.";return;}
+const artist=$("artist").value.trim(),lyrics=$("lyrics").value.trim();
+if(!artist||!lyrics){alert("نام هنری و متن آهنگ را وارد کن");return;}
+$("message").textContent="این بخش هنوز به سیستم ارسال آثار متصل نشده است.";
+}
+(async function init(){
+show("boot");
+if(!client){show("welcome");msg("welcomeMsg",NO_NET,"err");return;}
+try{
+const {data}=await client.auth.getSession();
+if(data?.session)await updateApp(data.session.user);else show("welcome");
+}catch(e){show("welcome");}
+client.auth.onAuthStateChange((event,session)=>{
+setTimeout(()=>{
+if(event==="SIGNED_OUT"){activeUserId=null;if(!localGuest)show("welcome");}
+else if(event==="SIGNED_IN"&&session&&!localGuest&&!busy&&activeUserId!==session.user.id)updateApp(session.user);
+},0);
+});
+})();
 </script>
 </body>
 </html>
-
